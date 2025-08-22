@@ -6,14 +6,20 @@ RED = "#e7305b"
 GREEN = "#9bdeac"
 YELLOW = "#f7f5dd"
 FONT_NAME = "Courier"
-WORK_MIN = 25
-SHORT_BREAK_MIN = 5
-LONG_BREAK_MIN = 20
+WORK_MIN = 45
+SHORT_BREAK_MIN = 3
+LONG_BREAK_MIN = 15
 reps = 0
-
+timer = None
 
 # ---------------------------- TIMER RESET ------------------------------- #
-
+def reset_timer():
+    global timer, reps
+    screen.after_cancel(timer)
+    canvas.itemconfig(timer_text, text="00:00")
+    timer_label.config(text = "Timer")
+    tick_label.config(text="")
+    reps = 0
 
 # Timer Mechanism
 def start_timer():
@@ -36,13 +42,14 @@ def start_timer():
 
 # Countdown Mechanism
 def countdown(count):
+    global timer
     count_min = count // 60
     count_sec = count % 60
     if count_sec < 10:
         count_sec = f"0{count_sec}"
     canvas.itemconfig(timer_text, text=f"{count_min}:{count_sec}")
     if count > 0:
-        screen.after(1000, countdown, count - 1)
+        timer = screen.after(1000, countdown, count - 1)
     else:
         start_timer()
         tick_label.config(text="✔"*(int(reps//2)), bg=YELLOW, fg="black", font=(FONT_NAME, 12, "bold"))
@@ -71,7 +78,7 @@ start_button = tk.Button(text="Start", command=start_timer, bg="white", fg="blac
 start_button.grid(column=1, row=3)
 
 # Reset Button
-reset_button = tk.Button(text="Reset", command=lambda: print("Reset Timer"), bg="white", fg="black",
+reset_button = tk.Button(text="Reset", command= reset_timer, bg="white", fg="black",
                          font=(FONT_NAME, 12, "bold"))
 reset_button.grid(column=3, row=3)
 
