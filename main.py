@@ -6,9 +6,9 @@ RED = "#e7305b"
 GREEN = "#9bdeac"
 YELLOW = "#f7f5dd"
 FONT_NAME = "Courier"
-WORK_MIN = 45
-SHORT_BREAK_MIN = 3
-LONG_BREAK_MIN = 15
+WORK_MIN = 0.1
+SHORT_BREAK_MIN = 0.1
+LONG_BREAK_MIN = 0.1
 reps = 0
 timer = None
 
@@ -31,7 +31,7 @@ def start_timer():
 
     if reps % 8 == 0:
         countdown(long_break_sec)
-        timer_label.config(text="Break", fg=RED)
+        timer_label.config(text="Long Break", fg=RED)
     elif reps % 2 == 0:
         countdown(short_break_sec)
         timer_label.config(text="Break", fg=PINK)
